@@ -1,0 +1,4 @@
+VanillaLM
+==================
+
+VanillaLM is an alternative to TinCanAPI or experienceAPI or xAPI (which is in fact all the same). Since TinCan needs a full REST-server for JSON and XML documents, an OAuth 1.0 implementation and a whole lot of conventions, we tried a different approach. Despite the guys that invented TinCan we want to exclude all learning modules that are no HTML learning modules. By doing that we can exchange the OAuth and the REST interface with the simple Message-API in javascript. Also we need fewer conventions. And of course we leave XML out of our business, because noone wants that.
