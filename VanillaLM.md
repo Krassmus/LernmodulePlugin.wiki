@@ -37,7 +37,7 @@ The VanillaLM uses window.postMessage to transport messaged to the LMS. These me
         },
         "points": {
             "Winning points": 3,
-            "social score": 5
+            "Social score": 5
         }
     }, "*"));
 
@@ -56,5 +56,22 @@ Yes, that is all. `postMessage` is everything we need to keep track of the user 
 
 * +: Every HTML learning module is a VanillaLM module.
 * +: Every VanillaLM is a valid HTML learning module and can be exported to any LMS that are only supporting HTML modules but are not listening to the tracking messages.
-* +: In TinCan the actors (our users) are identified by at least an email adress. For some people this might be a privacy issue, because email adresses are quite private attributes. VanillaLM won't ask for any email adress or any other special identifier. So if you are concerning privacy and not in every case trusting the owner of the learning module TinCan might not be a good choice for you. VanillaLM is respecting your users privacy even if the module is hosted on other systems.
-* -: VanillaLM modules are not usable if you want to have learning modules other than HTML modules. Maybe you want the user to apply to a smartphone-app that can be combined with offline tasks. As long as at least one component of the learning module is capable of OAuth and 
+* +: In TinCan the actors (our users) are identified by at least an email adress. For some people this might be a privacy issue, because email adresses are quite private attributes. VanillaLM won't ask for any email adress or any other special identifier. So if you are concerning about privacy and not in every case trusting the owner of the learning module TinCan might not be a good choice for you. VanillaLM is respecting your users' privacy even if the module is hosted on other systems. Privacy by design.
+* -: VanillaLM modules are restricted to be HTML. TinCan has a wider range of usage scenarios. But as we all know almost all elearning modules are ZIP-packaged HTML documents. So even though this must count as negative, we would say that VanillaLM is only concentrating on the main scenario and wants to do that just right.
+
+## The VanillaLM library
+
+As you have seen above using the message API to send information to the LMS is not very complicated. But we thought, we could even provide some more convenience to the programmers of learning modules and created a javascript library that you can easily include into your learning module. With the library you can rewrite the above statement to this snippet:
+
+    VanillaLM.markSuccess();
+    VanillaLM.setAttribute("Current page", "Page 3");
+    VanillaLM.setAttribute("Has seen the dog", "yes");
+    VanillaLM.addPoints("Winning points", 3);
+    VanillaLM.addPoints("Social score", 5);
+    VanillaLM.send();
+
+This is not only smaller and better speaking, but includes also some nice convenience-features:
+
+* You don't need to care about the `vanillalm_secret` parameter. You don't even need to know about it or mention it or save it in sessionStorage. The library does that whole job for you.
+* Everything that you send to the LMS will also be stored to the sessionStorage of the learning module. That means if you have three pages in your learning module and on page 3 you want to know how many *Winning points* the actor has got during page 1 and page 2 combined, you can just call `VanillaLM.getPoints("Winning points")` to fetch that information from sessionStorage. So the library is also a nice API for you to wrap the sessionStorage.
+
