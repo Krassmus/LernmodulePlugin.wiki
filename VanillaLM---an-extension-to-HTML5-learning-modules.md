@@ -22,3 +22,22 @@ In VanillaLM we use the [messaging api from javascript](https://developer.mozill
 * opening it through a link with `target="_blank"`.
 
 Through these three cases the learning module knows what site has called the learning module (by the js object window.opener). And so the learning module can user the messaging api to post messages to the LMS. Again I should mention that this calling of the messaging API is not mandatory for the learning module. If it simply does not post messages, nothing bad will happen. The learning module itself would still be usable by the user.
+
+## The message
+
+The VanillaLM uses window.postMessage to transport messaged to the LMS. These messages are JSON objects in string representation like this:
+
+    var opener = window.opener || window.parent;
+    opener.postMessage(JSON.stringify({
+        "secret": "7c4f4009154f9517fe438afeb146a8a8",
+        "success": 1,
+        "properties": {
+            "Current page": "Page 3",
+            "Has seen the dog": "yes"
+        },
+        "points": {
+            "Winning points": 3,
+            "social score": 5
+        }
+    }, "*"));
+
