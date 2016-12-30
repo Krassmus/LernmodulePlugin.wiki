@@ -48,4 +48,13 @@ Now let's discuss the parts of the message:
 * **properties**: This is a dictionairy-value with the name of the property as the index and the value as ... ahem ... the value. The module can define any properties it wants. They might be an indicator for how far within the module the user has reached (like page 3) or some kind of medals or any other achievements.
 * **points**: Points are just like properties in a way, with the only special restriction that their values must be numerical values that can be placed in a diagram. Points can have any name you want.
 
-If you wonder about the `"*"` in the call above: it means the message should be posted to *opener* regardless of the domain of the opener. Learning modules are meant to be reused and should work in any environment so on domain x.myserver.com or in y.yourserver.com. So it is a good guess to leave that to "*", just like we did in ur example.
+If you wonder about the `"*"` in the call above: it means the message should be posted to *opener* regardless of the domain of the opener. Learning modules are meant to be reused and should work in any environment so on domain x.myserver.com or in y.yourserver.com. So it is a good guess to leave that to "*", just like we did in our example.
+
+## That's all?
+
+Yes, that is all. `postMessage` is everything we need to keep track of the user during the attending of the learning module. As you can see our API is very small and intuitive and easy to implement for both the LMS and the module programmer. In comparison to TinCan we have the following differences:
+
+* +: Every HTML learning module is a VanillaLM module.
+* +: Every VanillaLM is a valid HTML learning module and can be exported to any LMS that are only supporting HTML modules but are not listening to the tracking messages.
+* +: In TinCan the actors (our users) are identified by at least an email adress. For some people this might be a privacy issue, because email adresses are quite private attributes. VanillaLM won't ask for any email adress or any other special identifier. So if you are concerning privacy and not in every case trusting the owner of the learning module TinCan might not be a good choice for you. VanillaLM is respecting your users privacy even if the module is hosted on other systems.
+* -: VanillaLM modules are not usable if you want to have learning modules other than HTML modules. Maybe you want the user to apply to a smartphone-app that can be combined with offline tasks. As long as at least one component of the learning module is capable of OAuth and 
