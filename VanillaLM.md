@@ -29,7 +29,7 @@ The VanillaLM uses window.postMessage to transport messaged to the LMS. These me
 
     var opener = window.opener || window.parent;
     opener.postMessage(JSON.stringify({
-        "vanillalm_secret": "7c4f4009154f9517fe438afeb146a8a8",
+        "secret": "7c4f4009154f9517fe438afeb146a8a8",
         "success": 1,
         "properties": {
             "Current page": "Page 3",
@@ -43,7 +43,7 @@ The VanillaLM uses window.postMessage to transport messaged to the LMS. These me
 
 Now let's discuss the parts of the message:
 
-* **vanillalm_secret**: This parameter can be used by the LMS to check if incoming messages are exactly coming from the learning module the LMS is expecting. This is probably not needed but in some cases it might be a crutial security issue not to rely on such a secret parameter. The workflow is simple: The LMS appends the parameter `&vanillalm_secret=a07535cf2f8a72df33c12ddfa4b53dde` to the URL of the learning module. This learning module then recognizes this special parameter and saves it to the sessionStorage in javascript. Whenever it wants to post a message back to the LMS it passes the parameter back to the LMS like in the message above. The LMS then recognizes the parameter and checks it against the unique value it has once appended to the URL. If it does not match, the posted message will be rejected.
+* **secret**: This parameter can be used by the LMS to check if incoming messages are exactly coming from the learning module the LMS is expecting. This is probably not needed but in some cases it might be a crutial security issue not to rely on such a secret parameter. The workflow is simple: The LMS appends the GET parameter `&vanillalm_secret=a07535cf2f8a72df33c12ddfa4b53dde` to the URL of the learning module. This learning module then recognizes this special parameter and saves it to the sessionStorage in javascript. Whenever it wants to post a message back to the LMS it passes the parameter back to the LMS like in the message above. The LMS then recognizes the parameter and checks it against the unique value it has once appended to the URL. If it does not match, the posted message will be rejected.
 * **success**: May be 1 if the user succeeded the learning module or 0 if not. To succeed does not mean that the user has finished everything perfectly. It just means the user can apply to the next learning module if there is any. It's like a 4.0 in german class systems or an E note in english classes. It's probably not good, but the user passes the module anyway.
 * **properties**: This is a dictionairy-value with the name of the property as the index and the value as ... ahem ... the value. The module can define any properties it wants. They might be an indicator for how far within the module the user has reached (like page 3) or some kind of medals or any other achievements.
 * **points**: Points are just like properties in a way, with the only special restriction that their values must be numerical values that can be placed in a diagram. Points can have any name you want.
