@@ -75,3 +75,51 @@ This is not only smaller and better speaking, but includes also some nice conven
 * You don't need to care about the `vanillalm_secret` parameter. You don't even need to know about it or mention it or save it in sessionStorage. The library does that whole job for you.
 * Everything that you send to the LMS will also be stored to the sessionStorage of the learning module. That means if you have three pages in your learning module and on page 3 you want to know how many *Winning points* the actor has got during page 1 and page 2 combined, you can just call `VanillaLM.getPoints("Winning points")` to fetch that information from sessionStorage. So the library is also a nice API for you to wrap the sessionStorage.
 
+## Additional API
+
+For some reasons you want more. MORE! Yes, this VanillaLM specification is not much until now. It is simply enough to get some small information about the user back to the LMS. But maybe you also want some real communication between the LMS and the learning module. And yes, we have that, too. Remember that all of these API methods are optional, so neither the learning module nor the LMS must implement them. So you should respect that each further API call could just be unanswered.
+
+### Getting the style
+
+Sometimes it is kind of awkward that the LMS and the learning module have such different look and feel. Maybe the font is different, maybe the learning module has a black background and the LMS a yellow one. Stuff like that is likely to happen. For this case the learning module could request a bunch of basic style attributes from the LMS. And this happens again via the `postMessage`-method.
+
+    var opener = window.opener || window.parent;
+    var request_id = Math.floor(Math.random() * 1000000); //just any random unique id
+    opener.postMessage(JSON.stringify({
+        "secret": "7c4f4009154f9517fe438afeb146a8a8",
+        "request": "/style",
+        "request_id": request_id
+    }, "*"));
+
+Now the LMS receives the request, can validate it by the `secret` parameter and the `request` parameter indicates the purpose of the request: The learning module wants styling-information. The LMS can then prepare a JSON string with the `secret`, the `request_id` (so that the module is able to tell which of possibly many requests that may be sent parallely is actually answered) and the styling information and send them back. All the while the learning module is awaiting the answer from the LMS like this:
+
+    window.addEventListener("message", function (event) {
+        var message = JSON.parse(event.data);
+        if (message.secret === "7c4f4009154f9517fe438afeb146a8a8" 
+                && message.request_id === request_id) {
+            var style = document.getElementsByTagName("body")[0].style;
+            style["color"] = message["color"];
+            style["background-color"] = message["background-color"];
+            style["font-family"] = message["font-family"];
+        }
+    }, false);
+
+That code is not much, but it can still be wrapped in our VanillaLM-library like above. If you have VanillaLM.js included you can write
+
+    VanillaLM.getStyle().then(function (style) {
+        //set styles to CSS custom attributes (CSS variables):
+        var style = document.getElementsByTagName("body")[0].style;
+        style["color"] = message["color"];
+        style["background-color"] = message["background-color"];
+        style["font-family"] = message["font-family"];
+    });
+
+as a shortcut. But because our VanillaLM calls this method everytime it starts, you can even leave that away. You can just rely on CSS custom variables and use them in your CSS of your learning module. Write that in your CSS file:
+
+    body {
+	font-family: var(--vanillalm-font-family);
+	color: var(--vanillalm-color);
+	background-color: var(--vanillalm-background-color);
+    }
+
+And you're done! Just with these few lines of CSS your learning module will look much more like the surrounding LMS (if the LMS is supporting this request for styling-information). We think it can't be any more convenient for a developer.
