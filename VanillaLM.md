@@ -114,7 +114,7 @@ That code is not much, but it can still be wrapped in our VanillaLM-library like
         style["font-family"] = message["font-family"];
     });
 
-as a shortcut. But because our VanillaLM calls this method everytime it starts, you can even leave that away. You can just rely on CSS custom variables and use them in your CSS of your learning module. Write that in your CSS file:
+as a shortcut. But because our VanillaLM calls this method everytime it starts, you can even leave that javascript lines away. Yes, the VanillaLM.js takes care of the js-part. You can just rely on CSS custom variables and use them in your CSS of your learning module. Write that in your CSS file:
 
     body {
         font-family: var(--vanillalm-font-family);
