@@ -142,3 +142,13 @@ Up to this time the current actor is like an unknown person to the learning modu
     });
 
 Or alternatively `VanillaLM.getActor().then(function (actor) { ... });`. Please bear in mind that the LMS only returns information of the actor if it allows that. In some cases all actors will participate anonymously and that must be supported by your learning module as well. Maybe the name will be provided by the LMS but not the email, maybe only the user_id as a unique identifier. Maybe the user_id is also used within the LMS internally and maybe it is just unique for the use of the learning module and is not connected to any attributes of the LMS or the LDAP behind the LMS. The LMS decides all of this and the learning module should not rely on any of these information.
+
+## OpenGraph in VanillaLM
+
+Learnong modules are often uploaded or shared via a link. So you have either a ZIP file or a simple URL. If you want to resolve a name of the learning module, a description, maybe an image of even a describing video you can try the OpenGraph protocol to fetch all of these information. OpenGraph is a widely used protocol in the internet to provide exactly these information to a facebook timeline, twitter feed or some more websites in which only a rough URL is shared.
+
+So it is a recommendation that the learning module should also support OpenGraph attributes so that everyone and maybe even the LMS knows what the name, description and maybe a describing image or logo of the module is.
+
+See the brilliant OpenGraph-website: 
+
+**[http://ogp.me/](http://ogp.me/)**
