@@ -154,3 +154,10 @@ See the brilliant OpenGraph-website:
 **[http://ogp.me/](http://ogp.me/)**
 
 If the learning module is a ZIP file you should provide an index.html page and that page should contain some OpenGraph tags.
+
+If you want to declare that your learning module is a VanillaLM compatible learning module add the OpenGraph tags
+
+    <meta property="og:type" content="elearning">
+    <meta property="og:type:elearning" content="vanillalm">
+
+But this is not a must and especially an optional extension of the OpenGraph protocol.
