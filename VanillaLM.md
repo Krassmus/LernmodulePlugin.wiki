@@ -168,7 +168,7 @@ When the game is started and no more players are accepted, the learning module c
           alert("Now we can start the game.");
      });
 
-The first parameter of the method has to be exactly the `vanillalm_game_id` from above. This means that it is a very good practice to name the above parameter exactly `vanillalm_game_id` and not try another name. That makes the work of the LMS easier! The LMS will then recognize the `vanillalm_game_id` and cancel all open invitations and won't let any new players in that game.
+The first parameter of the method has to be exactly the `vanillalm_game_id` from above. This means that it is a very good practice to name the above parameter exactly `vanillalm_game_id` and not try another name. That makes the work of the LMS easier! The LMS will then recognize the `vanillalm_game_id` and cancel all open invitations and won't let any new players enter that game.
 
 ## OpenGraph in VanillaLM
 
