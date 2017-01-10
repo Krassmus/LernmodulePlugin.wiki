@@ -160,7 +160,15 @@ This is a rather small request. The magic really happens at two different sides.
 1. The LMS accepted the request and returns the callback to the elearning module. This callback only tells the learning module that the LMS supports the request. It can now wait for new players to arrive. It is completely up to the LMS to gather the actors/players.
 2. When a new player arrives he/she gets the URL with the appended parameters from parameter two of the function. The learning module should now anticipate something like this: "Wow, this user already has a `vanillalm_game_id` appended from the LMS, so I should connect him/her with all the other actors/players that are waiting."
 
-No how can a learning module connect them players with each other? Well, for this case HTML5 is sadly not enough. The learning module has to manage that with at least some kind of servers. You could use [WebRTC](https://webrtc.org/) (it is known for video-conferencing but you can also use it for real time data channels, RTCDataChannel, to create interactive game scenarios) or establish a websocket-connection via a third-party-server (which can be in fact your own server). Whatever it is, connecting the actors/players is due to the learning module.
+No how can a learning module connect them players with each other? Well, for this case HTML5 is sadly not enough. The learning module has to manage that with at least some kind of servers. You could use [WebRTC](https://webrtc.org/) (it is known for video-conferencing but you can also use it for real time data channels, RTCDataChannel, to create interactive game scenarios) or establish a websocket-connection via a third-party-server (which can be in fact your own server). Whatever it is, connecting the actors/players is due to the learning module itself and not part of the VanillaLM spec.
+
+When the game is started and no more players are accepted, the learning module can terminate all open invitations.
+
+     VanillaLM.terminateInvitation("567857653bkjg26", function () {
+          alert("Now we can start the game.");
+     });
+
+The first parameter of the method has to be exactly the `vanillalm_game_id` from above. This means that it is a very good practice to name the above parameter exactly `vanillalm_game_id` and not try another name. That makes the work of the LMS easier! The LMS will then recognize the `vanillalm_game_id` and cancel all open invitations and won't let any new players in that game.
 
 ## OpenGraph in VanillaLM
 
