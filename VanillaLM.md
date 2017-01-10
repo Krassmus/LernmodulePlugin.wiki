@@ -143,6 +143,25 @@ Up to this time the current actor is like an unknown person to the learning modu
 
 Or alternatively `VanillaLM.getActor().then(function (actor) { ... });`. Please bear in mind that the LMS only returns information of the actor if it allows that. In some cases all actors will participate anonymously and that must be supported by your learning module as well. Maybe the name will be provided by the LMS but not the email, maybe only the user_id as a unique identifier. Maybe the user_id is also used within the LMS internally and maybe it is just unique for the use of the learning module and is not connected to any attributes of the LMS or the LDAP behind the LMS. The LMS decides all of this and the learning module should not rely on any of these information.
 
+### Inviting other actors (players)
+
+Sometimes you don't want to attend a learning module alone. Maybe you need another friend to solve special tasks within the learning module, maybe you even want to play against your friend(s).
+
+In VanillaLM you can request some invitations to the LMS. The LMS then is responsible to find some other persons to join you. That is done like that:
+
+     VanillaLM.invite(max, { "vanillalm_game_id": "567857653bkjg26" }, function () {
+          alert("Please wait until the other players arrive.");
+     });
+
+The request has a maximum number of players that are allowed that is described in the parameter `max`. The second parameter is an object of GET-parameter that should be appended to the URL of the learning module when a new actor/players arrives. The shown parameter `vanillalm_game_id` is a recommendation but not a must. But each game should have a game_id. We call this game even though it might be a serious learning module. Mathematicians name everything a game if more than one person takes part in it.
+
+This is a rather small request. The magic really happens at two different sides.
+
+1. The LMS accepted the request and returns the callback to the elearning module. This callback only tells the learning module that the LMS supports the request. It can now wait for new players to arrive. It is completely up to the LMS to gather the actors/players.
+2. When a new player arrives he/she gets the URL with the appended parameters from parameter two of the function. The learning module should now anticipate something like this: "Wow, this user already has a `vanillalm_game_id` appended from the LMS, so I should connect him/her with all the other actors/players that are waiting."
+
+No how can a learning module connect them players with each other? Well, for this case HTML5 is sadly not enough. The learning module has to manage that with at least some kind of servers. You could use [WebRTC](https://webrtc.org/) (it is known for video-conferencing but you can also use it for real time data channels to create interactive game scenarios) or establish a websocket-connection via a third-party-server (which can be in fact your own server). Whatever it is, connecting the actors/players is due to the learning module.
+
 ## OpenGraph in VanillaLM
 
 Learning modules are often uploaded or shared via a link. So you have either a ZIP file or a simple URL. If you want to resolve a name of the learning module, a description, maybe an image of even a describing video you can try the OpenGraph protocol to fetch all of these information. OpenGraph is a widely used protocol in the internet to provide exactly these information to a facebook timeline, twitter feed or some more websites in which only a rough URL is shared.
