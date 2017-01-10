@@ -145,10 +145,12 @@ Or alternatively `VanillaLM.getActor().then(function (actor) { ... });`. Please 
 
 ## OpenGraph in VanillaLM
 
-Learnong modules are often uploaded or shared via a link. So you have either a ZIP file or a simple URL. If you want to resolve a name of the learning module, a description, maybe an image of even a describing video you can try the OpenGraph protocol to fetch all of these information. OpenGraph is a widely used protocol in the internet to provide exactly these information to a facebook timeline, twitter feed or some more websites in which only a rough URL is shared.
+Learning modules are often uploaded or shared via a link. So you have either a ZIP file or a simple URL. If you want to resolve a name of the learning module, a description, maybe an image of even a describing video you can try the OpenGraph protocol to fetch all of these information. OpenGraph is a widely used protocol in the internet to provide exactly these information to a facebook timeline, twitter feed or some more websites in which only a rough URL is shared.
 
 So it is a recommendation that the learning module should also support OpenGraph attributes so that everyone and maybe even the LMS knows what the name, description and maybe a describing image or logo of the module is.
 
 See the brilliant OpenGraph-website: 
 
 **[http://ogp.me/](http://ogp.me/)**
+
+If the learning module is a ZIP file you should provide an index.html page and that page should contain some OpenGraph tags.
