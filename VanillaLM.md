@@ -129,10 +129,11 @@ And you're done! Just with these few lines of CSS your learning module will look
 Up to this time the current actor is like an unknown person to the learning module. Maybe that's good for security reasons, maybe it's not so good because the learning module needs something to identify the actor or send him/her some emails about learning progress. Now the learning module can request information about the current actor just like it would request styling information. It's really the same just with the difference that the `request` parameter changes to `/actor/current` and of course the values the LMS is returning also change. We just show the VanillaLM.js notation:
 
     VanillaLM.getActor(function (actor) {
-        var user_id = actor.id;
-        var name = actor.name;
-        var email = actor.email;
-        var avatar = actor.avatar;
+        var user_id = actor.id; //a unique identified of the actor (or null)
+        var name = actor.name; //the full name of the actor (or null)
+        var email = actor.email; //the email of the actor (or null)
+        var avatar = actor.avatar; //a URL of an image of the actor (or null)
+        var lms = actor.lms; //the name of the LMS (or null)
         if (name) {
             alert("Your name is " + actor.name);
         } else {
@@ -140,4 +141,4 @@ Up to this time the current actor is like an unknown person to the learning modu
         }
     });
 
-Or alternatively `VanillaLM.getActor().then(function (actor) { ... });`. Please bear in mind that the LMS only returns information of the actor if it allows that. In some cases all actors will participate anonymously and that must be supported by your learning module as well. Maybe the name will be provided by the LMS but not the email, maybe only the user_id as a unique identifier. Maybe the user_id that is used within the LMS internally and maybe it is just unique for the use of the learning module. The LMS decides all of this and the learning module should not rely on any of these information.
+Or alternatively `VanillaLM.getActor().then(function (actor) { ... });`. Please bear in mind that the LMS only returns information of the actor if it allows that. In some cases all actors will participate anonymously and that must be supported by your learning module as well. Maybe the name will be provided by the LMS but not the email, maybe only the user_id as a unique identifier. Maybe the user_id is also used within the LMS internally and maybe it is just unique for the use of the learning module and is not connected to any attributes of the LMS or the LDAP behind the LMS. The LMS decides all of this and the learning module should not rely on any of these information.
