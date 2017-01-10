@@ -79,7 +79,7 @@ This is not only smaller and better speaking, but includes also some nice conven
 
 For some reasons you want more. MORE! Yes, this VanillaLM specification is not much until now. It is simply enough to get some small information about the user back to the LMS. But maybe you also want some real communication between the LMS and the learning module. And yes, we have that, too. Remember that all of these API methods are optional, so neither the learning module nor the LMS must implement them. So you should respect that each further API call could just be unanswered.
 
-### Getting the style
+### Unified styling
 
 Sometimes it is kind of awkward that the LMS and the learning module have such different look and feel. Maybe the font is different, maybe the learning module has a black background and the LMS a yellow one. Stuff like that is likely to happen. For this case the learning module could request a bunch of basic style attributes from the LMS. And this happens again via the `postMessage`-method.
 
@@ -117,9 +117,9 @@ That code is not much, but it can still be wrapped in our VanillaLM-library like
 as a shortcut. But because our VanillaLM calls this method everytime it starts, you can even leave that away. You can just rely on CSS custom variables and use them in your CSS of your learning module. Write that in your CSS file:
 
     body {
-	font-family: var(--vanillalm-font-family);
-	color: var(--vanillalm-color);
-	background-color: var(--vanillalm-background-color);
+        font-family: var(--vanillalm-font-family);
+        color: var(--vanillalm-color);
+        background-color: var(--vanillalm-background-color);
     }
 
 And you're done! Just with these few lines of CSS your learning module will look much more like the surrounding LMS (if the LMS is supporting this request for styling-information). We think it can't be any more convenient for a developer.
