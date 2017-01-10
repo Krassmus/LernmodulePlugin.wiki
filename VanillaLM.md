@@ -153,7 +153,7 @@ In VanillaLM you can request some invitations to the LMS. The LMS then is respon
           alert("Please wait until the other players arrive.");
      });
 
-The request has a maximum number of players that are allowed that is described in the parameter `max`. The second parameter is an object of GET-parameter that should be appended to the URL of the learning module when a new actor/players arrives. The shown parameter `vanillalm_game_id` is a recommendation but not a must. But each game should have a game_id. We call this game even though it might be a serious learning module. Mathematicians name everything a game if more than one person takes part in it.
+The request has a maximum number of players that are allowed that is described in the parameter `max`. The second parameter is an object of GET-parameters that should be appended to the URL of the learning module when a new actor/players arrives. The shown parameter `vanillalm_game_id` is a strong recommendation but not a must. But each game should have a game_id. Note that we call this a *game* even though it might be a serious learning module. Mathematicians name everything a game if more than one person takes part in it.
 
 This is a rather small request. The magic really happens at two different sides.
 
