@@ -1,15 +1,15 @@
 VanillaLM - an extension to HTML5 learning modules
 ==================
 
-VanillaLM is an alternative to TinCanAPI or experienceAPI or xAPI (which is in fact all the same). Since TinCan needs a full REST-server for JSON and XML documents, an OAuth 1.0 implementation and a whole lot of conventions, we tried a different approach. Despite the guys that invented TinCan we want to exclude all learning modules that are no HTML learning modules. By doing that we can exchange the OAuth and the REST interface with the simple [Message-API in javascript](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage). Also we need fewer conventions. And of course we leave XML out of our business, because noone wants that. Also we provide a small js-library that makes the job even easier for you to integrate VanillaLM into your HTML learning modules. At the end you will be surprised how convenient it can be to program some learning modules and even LMS-integration.
+VanillaLM is an alternative to TinCanAPI or experienceAPI or xAPI (which is in fact all the same). Since TinCan needs a full REST-server for JSON and XML documents, an OAuth 1.0 implementation and a whole lot of conventions, we tried a different approach. Despite the guys that invented TinCan we want to focus on pure HTML learning modules. By doing that we can exchange the OAuth and the REST interface with the simple [Message-API in javascript](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage). Also we need fewer conventions. And of course we leave XML out of our business, because noone wants that. Also we provide a small js-library that makes the job even easier for you to integrate VanillaLM into your HTML learning modules. At the end you will be surprised how convenient it can be to program some learning modules and even LMS-integration.
 
 ## What kind of Vanilla is this?
 
 The name VanillaLM stands for Vanilla Learning Modules and is borrowed from the awesome javascript-framework [VanillaJS](http://vanilla-js.com/). Vanilla means that there is nothing really special about it. In VanillaJS this means you can do everything you want to do just with pure javascript without any added library.
 
-In VanillaLM this means you can do anything you want to do for creating a learning module just with pure HTML5, CSS and javascript. These three technologies are most likely used when people talk about learning modules, which are in fact just a ZIP-file with some HTML pages in it. But when you talk about SCORM 1.2, SCORM 2014, TinCan, H5P and so on and so on you usually get a huge new technology stack including a REST-server, OAuth 1.0, XML documents, JSON-API and maybe even more.
+In VanillaLM this means you can do anything you want to do for creating a learning module just with pure HTML5, CSS and javascript. These three technologies are most likely used when people talk about learning modules, which are in fact just a ZIP-file with some HTML pages in it. But when you talk about SCORM 1.2, SCORM 2014, TinCan, H5P and so on and so on you usually get a huge new technology stack including a REST-server, OAuth 1.0, XML documents, JSON-API and maybe even more. You also need some database-tables that may or may not fit into your LMS structure and some ways for the learning module to fetch data from that database. In H5P you also need to implement a whole library-repository with administrators to accept user-uploaded libraries for their LMS. (How should these admins even know if those libraries are malware or useful?) At the end it's all very complicated.
 
-Vanilla learning modules are just HTML learning modules. Each and every HTML learning module is a VanillaLM and each and every VanillaLM is a HTML learning module. This means both are almost the same.
+Vanilla learning modules are just HTML learning modules. Each and every HTML learning module is a VanillaLM and each and every VanillaLM is a HTML learning module. This means both are almost the same. If you can write a website you can write a VanillaLM module.
 
 ## That's it? Just HTML? What is new about it?
 
@@ -17,11 +17,11 @@ VanillaLM adds some conventions to your HTML learning module. These conventions 
 
 In VanillaLM we use the [messaging api from javascript](https://developer.mozilla.org/en-US/docs/Web/API/Window/postMessage) for that. We define the convention that the LMS must cast the learning module either by
 
-* opening it as a pop-up
-* opening it in an iframe (may it be with the sandbox attribute or not)
-* opening it through a link with `target="_blank"`.
+* opening it in an iframe (recommended with the sandbox attribute)
+* opening it through a link with `target="_blank"` (but this is not recommended due to a [security issue](https://www.jitbit.com/alexblog/256-targetblank---the-most-underestimated-vulnerability-ever/)).
+* opening it as a pop-up (also not recommended)
 
-Through these three cases the learning module knows what site has called the learning module (by the js object window.opener). And so the learning module can user the messaging api to post messages to the LMS. Again I should mention that this calling of the messaging API is not mandatory for the learning module. If it simply does not post messages, nothing bad will happen. The learning module itself would still be usable by the user.
+Through these three cases the learning module knows what site has called the learning module (by the js object window.opener). And so the learning module can use the messaging api to post messages to the LMS. Again I should mention that this calling of the messaging API is not mandatory for the learning module. If it simply does not post messages, nothing bad will happen. The learning module itself would still be usable by the user.
 
 ## The message
 
