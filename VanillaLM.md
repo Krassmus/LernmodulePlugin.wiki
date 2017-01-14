@@ -170,6 +170,14 @@ When the game is started and no more players are accepted, the learning module c
 
 The first parameter of the method has to be exactly the `vanillalm_game_id` from above. This means that it is a very good practice to name the above parameter exactly `vanillalm_game_id` and not try another name. That makes the work of the LMS easier! The LMS will then recognize the `vanillalm_game_id` and cancel all open invitations and won't let any new players enter that game.
 
+### Posting messages to the actor's timeline
+
+The learning module might want to post something to the *timeline* of the user.
+
+     VanillaLM.postTimelineMessage("Hey, I just achieved 2000 points in 'Learn about coding'.");
+
+The LMS may filter spam-messages, other user's may disable messages from learning modules. And remember: some LMS even don't have a user-timeline.
+
 ## OpenGraph in VanillaLM
 
 Learning modules are often uploaded or shared via a link. So you have either a ZIP file or a simple URL. If you want to resolve a name of the learning module, a description, maybe an image of even a describing video you can try the OpenGraph protocol to fetch all of these information. OpenGraph is a widely used protocol in the internet to provide exactly these information to a facebook timeline, twitter feed or some more websites in which only a rough URL is shared.
