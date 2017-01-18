@@ -134,6 +134,7 @@ Up to this time the current actor is like an unknown person to the learning modu
         var email = actor.email; //the email of the actor (or null)
         var avatar = actor.avatar; //a URL of an image of the actor (or null)
         var lms = actor.lms; //the name of the LMS (or null)
+        var language = actor.language; //language tag as in RFC5646 like "en-US" or "de-DE"
         if (name) {
             alert("Your name is " + actor.name);
         } else {
