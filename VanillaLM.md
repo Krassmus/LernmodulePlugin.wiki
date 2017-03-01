@@ -144,6 +144,48 @@ Up to this time the current actor is like an unknown person to the learning modu
 
 Or alternatively `VanillaLM.getActor().then(function (actor) { ... });`. Please bear in mind that the LMS only returns information of the actor if it allows that. In some cases all actors will participate anonymously and that must be supported by your learning module as well. Maybe the name will be provided by the LMS but not the email, maybe only the user_id as a unique identifier. Maybe the user_id is also used within the LMS internally and maybe it is just unique for the use of the learning module and is not connected to any attributes of the LMS or the LDAP behind the LMS. The LMS decides all of this and the learning module should not rely on any of these information.
 
+### Configuring the learning module
+
+At some time one learning module should be instantiated in different contexts. That's the main idea behind learning modules since the SCORM-beginnings: reuse them! But sometimes you might want to edit just some small parts of the learning module. With VanillaLM you can let the LMS configure these parts and send their values directly to the learning module.
+
+To achieve this the learning module should declare right at the beginning of being loaded that it is configurable.
+
+    var opener = window.opener || window.parent;
+    var request_id = Math.floor(Math.random() * 1000000); //just any random unique id
+    opener.postMessage(JSON.stringify({
+        "secret": "7c4f4009154f9517fe438afeb146a8a8",
+        "request": "/configs",
+        "request_id": request_id,
+        "default_configs": {
+            "Welcome message": "Hello folks!",
+            "Winning points": 20
+        }
+    }), "*");
+
+Or in VanillaLM.js ...
+
+    VanillaLM.setDefaultConfigs({
+        "Welcome message": "Hello folks!",
+        "Winning points": 20
+    });
+
+In the first version you would receive another request from the LMS that is telling the learning module the modified configs like this.
+
+    document.getElementById("lernmodule_iframe").contentWindow.postMessage(JSON.stringify({
+        "secret": '<?= $framesecret ?>',
+        "request_id": message.request_id,
+        "configs": {
+            "Welcome message": "Now as you solved the last learning module, we want to examine ...",
+            "Winning points": 12
+        }
+    }), "*");
+
+VanillaLM.js takes care of this return-statement from the LMS and saves the modified configs in a separate variable. You can then access these configs from the LMS with
+
+    VanillaLM.getConfig("Winning points")
+
+If the LMS didn't return anything the value of the config will still be the default value `20`. But if the LMS or the teacher within the LMS wants to change that value, he/she is free to do that.
+
 ### Inviting other actors (players)
 
 Sometimes you don't want to attend a learning module alone. Maybe you need another friend to solve special tasks within the learning module, maybe you even want to play against your friend(s).
